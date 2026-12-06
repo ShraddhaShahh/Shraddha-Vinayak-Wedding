@@ -18,7 +18,7 @@ assets/wedding.ics  calendar file for Apple Calendar / Outlook
 
 1. **Music:** add your song as `assets/audio/music.mp3`. Until then the music button stays hidden.
 2. **Calendar:** the entry starts at **7:30 am IST** with no end time.
-3. **Link preview:** in `index.html`, the `og:image` and `og:url` lines assume the address `https://shraddhashahh.github.io/wedding/`. If you use a different repository name, change those two lines.
+3. **Link preview:** in `index.html`, the `og:image` and `og:url` lines assume the address `https://shraddhashahh.github.io/Shraddha-Vinayak-Wedding/`. If you use a different repository name, change those two lines.
 
 ## Publish free on GitHub Pages (about 10 minutes)
 
@@ -28,7 +28,7 @@ assets/wedding.ics  calendar file for Apple Calendar / Outlook
 4. Drag in **everything inside this folder** (index.html, css, js, assets, README.md). Keep the folders as they are.
 5. Click **Commit changes**.
 6. Go to **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, then select the **main** branch and the **/ (root)** folder, and click **Save**.
-7. Wait 1–2 minutes and refresh. Your link appears at the top: **https://shraddhashahh.github.io/wedding/**
+7. Wait 1–2 minutes and refresh. Your link appears at the top: **https://shraddhashahh.github.io/Shraddha-Vinayak-Wedding/**
 
 To update later, upload the changed files again (same names). The site refreshes within a minute or two.
 

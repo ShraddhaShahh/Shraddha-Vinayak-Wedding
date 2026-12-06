@@ -35,14 +35,20 @@ const music = $('#music');
 const musicBtn = $('#musicBtn');
 let musicOK = true;
 let userPaused = false;
-music.volume = 0.55;
+const VOLUME = 1;              // the MP3 itself is already softened
+music.volume = VOLUME;
 music.addEventListener('error', () => { musicOK = false; musicBtn.hidden = true; });
 
 function startMusic() {
   if (!musicOK || userPaused) return;
+  music.volume = 0;
   const p = music.play();
-  if (p && p.catch) p.then(() => setMusicUI(true)).catch(() => setMusicUI(false));
+  if (p && p.catch) p.then(() => { setMusicUI(true); fadeIn(); }).catch(() => setMusicUI(false));
   musicBtn.hidden = false;
+}
+function fadeIn() {             // gentle 2.5-second fade up to 50%
+  const t0 = performance.now();
+  (function step(t) { const k = Math.min(1, (t - t0) / 2500); music.volume = VOLUME * k; if (k < 1) requestAnimationFrame(step); })(t0);
 }
 function setMusicUI(on) {
   musicBtn.setAttribute('aria-pressed', on);
@@ -99,7 +105,10 @@ $('.w-tap').style.cursor = 'pointer';
   const srcs = ['petal0', 'petal1', 'petal2', 'petal3', 'petal4', 'petal5', 'petal6', 'petal7'];
   const imgs = srcs.map(n => { const i = new Image(); i.src = `assets/img/${n}.webp`; return i; });
   let W, H, dpr, list = [];
-  const COUNT = () => (innerWidth < 600 ? 13 : 20);
+  const COUNT = () => (innerWidth < 600 ? 7 : 10);   // fewer petals
+  const bless = document.querySelector('.s-bless');
+  // petals only on the envelope screen and the bride & groom section
+  const active = () => !body.classList.contains('is-open') || scrollY < bless.offsetTop + bless.offsetHeight - innerHeight * 0.35;
   function size() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
@@ -107,10 +116,10 @@ $('.w-tap').style.cursor = 'pointer';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   function make(initial) {
-    const s = 9 + Math.random() * 13;
+    const s = 6 + Math.random() * 7;               // smaller petals
     return {
       x: Math.random() * W, y: initial ? Math.random() * H : -30 - Math.random() * 120,
-      s, vy: 0.35 + Math.random() * 0.7 + s * 0.02, vx: -0.2 + Math.random() * 0.4,
+      s, vy: 0.3 + Math.random() * 0.45 + s * 0.02, vx: -0.2 + Math.random() * 0.4,
       a: Math.random() * Math.PI * 2, va: (-0.5 + Math.random()) * 0.03,
       sw: Math.random() * Math.PI * 2, swA: 0.4 + Math.random() * 0.9,
       flip: Math.random() * Math.PI * 2, img: imgs[(Math.random() * imgs.length) | 0],
@@ -123,6 +132,9 @@ $('.w-tap').style.cursor = 'pointer';
   let last = performance.now();
   function frame(t) {
     const dt = Math.min(3, (t - last) / 16.7); last = t;
+    const on = active();
+    cv.style.opacity = on ? '1' : '0';          // fades out below the couple
+    if (!on) { requestAnimationFrame(frame); return; }
     ctx.clearRect(0, 0, W, H);
     while (list.length < COUNT()) list.push(make(false));
     for (const p of list) {
