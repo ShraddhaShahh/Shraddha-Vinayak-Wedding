@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shraddha and Vinayak//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:shraddha-vinayak-wedding-20270304@invite
+DTSTAMP:20261205T000000Z
+DTSTART:20270304T020000Z
+SUMMARY:Shraddha & Vinayak's Wedding
+LOCATION:Hiravati Banquet Hall\, K Mehta Rd\, Santacruz (West)\, Mumbai\, Maharashtra 400054\, India
+DESCRIPTION:Join us as we celebrate our wedding!\n\n7:30am Baraat\n8:15am Varmala\n9:30am Oonjal\n11:30am Pheras\n1:00pm Lunch\n\nWith love\, Shraddha & Vinayak
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Shraddha & Vinayak's Wedding is tomorrow
+END:VALARM
+END:VEVENT
+END:VCALENDAR
