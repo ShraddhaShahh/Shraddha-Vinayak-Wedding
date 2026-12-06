@@ -27,6 +27,11 @@ const WEDDING = {
 const $ = (s, r = document) => r.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body = document.body;
+const coupleVid = document.querySelector('.couple-vid');
+if (coupleVid) {
+  if (reduceMotion) coupleVid.removeAttribute('autoplay');
+  else { coupleVid.muted = true; const tryPlay = () => coupleVid.play().catch(() => {}); tryPlay(); document.addEventListener('click', tryPlay, { once: true }); }
+}
 
 /* =========================================================
    2. MUSIC — starts on the first tap, never restarts
