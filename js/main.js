@@ -27,6 +27,12 @@ const WEDDING = {
 const $ = (s, r = document) => r.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body = document.body;
+// keep the couple animation playing (some phones pause muted videos until a tap)
+const coupleVid = document.querySelector('.couple-vid');
+if (coupleVid) {
+  if (reduceMotion) { coupleVid.removeAttribute('autoplay'); coupleVid.pause(); }
+  else { coupleVid.muted = true; const go = () => coupleVid.play().catch(() => {}); go(); document.addEventListener('click', go, { once: true }); }
+}
 
 /* =========================================================
    2. MUSIC — starts on the first tap, never restarts
