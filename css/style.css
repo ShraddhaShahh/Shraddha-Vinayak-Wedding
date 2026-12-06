@@ -7,6 +7,7 @@
 
 @font-face{font-family:"EB Garamond";src:url(../assets/fonts/ebg.woff2) format("woff2");font-weight:400 800;font-display:swap}
 @font-face{font-family:"EB Garamond";src:url(../assets/fonts/ebgi.woff2) format("woff2");font-weight:400 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Imperial Script";src:url(../assets/fonts/imperial.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Pinyon Script";src:url(../assets/fonts/pinyon.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Cinzel";src:url(../assets/fonts/cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Hind";src:url(../assets/fonts/hind600.woff2) format("woff2");font-weight:600;font-display:swap}
@@ -125,13 +126,13 @@ p{text-wrap:balance}
 .rv.in{opacity:1;transform:none}
 
 /* 2a blessing */
-.s-bless{height:calc(718*var(--u));text-align:center;padding-top:calc(122*var(--u))}
+.s-bless{text-align:center;padding-top:calc(122*var(--u));padding-bottom:calc(64*var(--u))}
 .bougain{position:absolute;left:calc(-21*var(--u));top:calc(-168*var(--u));width:calc(503*var(--u));pointer-events:none}
 .b-ganesha{width:calc(52*var(--u));margin:0 auto;position:relative}
-.sk{position:relative;font-family:var(--deva);font-weight:600;color:var(--gold);font-size:calc(19.5*var(--u));line-height:1.25;margin-top:calc(14*var(--u))}
-.sk2{margin-top:calc(12*var(--u))}
-.qt{position:relative;font-style:italic;color:var(--ink);font-size:calc(16.6*var(--u));line-height:1.3;margin-top:calc(8*var(--u));white-space:nowrap}
-.couple{position:relative;width:calc(196*var(--u));aspect-ratio:720/1136;margin:calc(-26*var(--u)) auto calc(-30*var(--u))}
+.sk{position:relative;font-family:var(--deva);font-weight:600;color:var(--gold);font-size:calc(19.5*var(--u));line-height:1.25;margin-top:calc(20*var(--u))}
+.sk2{margin-top:calc(26*var(--u));font-size:calc(17.5*var(--u))}
+.qt{position:relative;font-style:italic;color:var(--ink);font-size:calc(16.6*var(--u));line-height:1.35;margin:calc(10*var(--u)) auto 0;max-width:calc(360*var(--u))}
+.couple{position:relative;width:calc(172*var(--u));aspect-ratio:720/1136;margin:calc(4*var(--u)) auto calc(-6*var(--u))}
 /* monogram ring stays still; the animated couple sits on top in the same spot as the original artwork */
 .couple-ring{position:absolute;inset:0;width:100%;height:100%}
 .couple-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;mix-blend-mode:darken}
@@ -146,7 +147,7 @@ p{text-wrap:balance}
 .glow{position:absolute;left:44%;top:76%;width:22%;height:12%;border-radius:50%;
   background:radial-gradient(closest-side,rgba(255,196,90,.55),rgba(255,196,90,0));animation:glow 2.2s ease-in-out infinite}
 @keyframes glow{50%{opacity:.5;transform:scale(1.15)}}
-.seven{position:relative;font-style:italic;font-weight:700;color:var(--gold);font-size:calc(24.5*var(--u));line-height:1.2;margin-top:calc(8*var(--u))}
+.seven{position:relative;font-style:italic;font-weight:700;color:var(--gold);font-size:calc(24.5*var(--u));line-height:1.2;margin-top:calc(22*var(--u))}
 
 /* 2b names */
 .s-names{height:calc(699*var(--u));text-align:center}
@@ -159,10 +160,10 @@ p{text-wrap:balance}
 .lantern.r1{left:calc(100%*609/736);top:0;width:calc(100%*78/736);transform-origin:51% 4%;animation:swing 4.8s ease-in-out -2.3s infinite}
 @keyframes swing{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
 .s-names p,.s-names h2{position:absolute;left:0;right:0;margin:auto}
-.n-intro{top:calc(167*var(--u));width:calc(272*var(--u));font-style:italic;color:var(--gold);font-size:calc(18.6*var(--u));line-height:1.25}
-.n-name{font-family:var(--script);font-weight:400;color:var(--mauve);font-size:calc(58*var(--u));line-height:1}
-.n-bride{top:calc(255*var(--u))}
-.n-groom{top:calc(442*var(--u))}
+.n-intro{top:calc(147*var(--u));width:calc(272*var(--u));font-style:italic;color:var(--gold);font-size:calc(18.6*var(--u));line-height:1.25}
+.n-name{font-family:"Imperial Script",var(--script);font-weight:400;color:var(--mauve);font-size:calc(74*var(--u));line-height:1}
+.n-bride{top:calc(246*var(--u))}
+.n-groom{top:calc(434*var(--u))}
 .n-amp{top:calc(377*var(--u));font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mauve);font-size:calc(54*var(--u));line-height:1}
 .n-par{color:var(--gold);font-size:calc(15*var(--u));line-height:1.3}
 .n-par1{top:calc(331*var(--u))}
@@ -221,7 +222,7 @@ p{text-wrap:balance}
 .s-venue{text-align:center;padding-top:calc(26*var(--u));padding-bottom:calc(20*var(--u))}
 .jewel{width:calc(248*var(--u));margin:0 auto}
 .venue-t{margin-top:calc(14*var(--u));font-size:calc(33*var(--u))}
-.venue-name{font-family:var(--script);color:var(--mauve);font-size:calc(42*var(--u));line-height:1.1;margin-top:calc(26*var(--u));white-space:nowrap}
+.venue-name{font-family:var(--script);color:var(--mauve);font-size:calc(36*var(--u));line-height:1.15;margin:calc(24*var(--u)) auto 0;max-width:calc(360*var(--u));padding:0 calc(12*var(--u))}
 .venue-addr{font-style:italic;color:var(--ink-2);font-size:calc(17*var(--u));line-height:1.25;margin-top:calc(12*var(--u))}
 .map{width:calc(269*var(--u));height:calc(215*var(--u));margin:calc(26*var(--u)) auto 0;border-radius:calc(10*var(--u));overflow:hidden;
   border:1px solid rgba(205,156,100,.55);box-shadow:0 calc(6*var(--u)) calc(16*var(--u)) rgba(120,80,50,.12);background:#EFE7DC}
