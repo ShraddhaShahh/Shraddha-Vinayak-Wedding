@@ -27,11 +27,6 @@ const WEDDING = {
 const $ = (s, r = document) => r.querySelector(s);
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const body = document.body;
-const coupleVid = document.querySelector('.couple-vid');
-if (coupleVid) {
-  if (reduceMotion) coupleVid.removeAttribute('autoplay');
-  else { coupleVid.muted = true; const tryPlay = () => coupleVid.play().catch(() => {}); tryPlay(); document.addEventListener('click', tryPlay, { once: true }); }
-}
 
 /* =========================================================
    2. MUSIC — starts on the first tap, never restarts
@@ -335,21 +330,5 @@ sheet.addEventListener('click', e => { if (e.target.closest('[data-close]') || e
 addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) closeSheet(); });
 function closeSheet() { setTimeout(() => { sheet.hidden = true; lastFocus && lastFocus.focus(); }, 60); }
 
-/* =========================================================
-   9. MANDALA behind the names (drawn once)
-   ========================================================= */
-(function mandala() {
-  const s = $('.mandala'); let h = '';
-  const ring = (n, r, len, w) => {
-    for (let i = 0; i < n; i++) {
-      const a = (i / n) * 360;
-      h += `<path transform="rotate(${a})" d="M0,${-r} C${w},${-r - len * .45} ${w * .6},${-r - len * .85} 0,${-r - len} C${-w * .6},${-r - len * .85} ${-w},${-r - len * .45} 0,${-r} Z"/>`;
-    }
-  };
-  [8, 14, 22, 30, 62, 90].forEach(r => (h += `<circle r="${r}"/>`));
-  ring(8, 8, 14, 5); ring(16, 22, 9, 3.2); ring(16, 30, 28, 7); ring(32, 62, 14, 3.4); ring(24, 76, 18, 5);
-  for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2; h += `<circle cx="${(Math.cos(a) * 95).toFixed(1)}" cy="${(Math.sin(a) * 95).toFixed(1)}" r="1.6"/>`; }
-  s.innerHTML = h;
-})();
 
 })();
