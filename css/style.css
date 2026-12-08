@@ -166,8 +166,8 @@ p{text-wrap:balance}
 .n-groom{top:calc(434*var(--u))}
 .n-amp{top:calc(377*var(--u));font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mauve);font-size:calc(54*var(--u));line-height:1}
 .n-par{color:var(--gold);font-size:calc(15*var(--u));line-height:1.3}
-.n-par1{top:calc(331*var(--u))}
-.n-par2{top:calc(525*var(--u))}
+.n-par1{top:calc(318*var(--u))}
+.n-par2{top:calc(512*var(--u))}
 
 /* 2c save the date */
 .s-date{text-align:center;padding-top:calc(74*var(--u))}
